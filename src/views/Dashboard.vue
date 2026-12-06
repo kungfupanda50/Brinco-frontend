@@ -3,10 +3,13 @@
 
     <!-- ENCABEZADO -->
     <header class="flex justify-between items-end mb-8">
-      <div>
-        <h1 class="text-4xl font-black text-slate-900 mb-2">Panel de Control</h1>
-        <p class="text-slate-500 font-medium">Bienvenido al centro operativo de Brinco Creativo.</p>
-      </div>
+  <div>
+    <h1 class="text-4xl font-black text-slate-900 mb-2">Panel de Control</h1>
+    <p class="text-slate-500 font-medium">
+      <span v-if="nombreUsuario" class="font-bold text-slate-800">Hola {{ nombreUsuario }}, 
+      Bienvenido al centro operativo de Brinco Creativo.</span>
+    </p>
+  </div>
       <div class="flex gap-3">
         <button @click="cargarDatos"
           class="p-3 bg-white border border-slate-200 text-slate-400 hover:text-[#06b6d4] rounded-xl transition-all shadow-sm">
@@ -357,6 +360,17 @@ const categoriasProductos = ref([])
 const ventasSemana        = ref([])
 const filtroEstado        = ref('')
 const hoy                 = new Date().toISOString().split('T')[0]
+
+// ── Usuario actual desde LocalStorage ────────────────────────────────────────
+const obtenerUsuario = () => {
+  try {
+    const data = JSON.parse(localStorage.getItem('user_brinco') || '{}')
+    return data.usuario || data.nombre || ''
+  } catch {
+    return ''
+  }
+}
+const nombreUsuario = ref(obtenerUsuario())
 
 // ── Utilidad real ────────────────────────────────────────────────────────────
 const utilidadEstimada = computed(() => {
